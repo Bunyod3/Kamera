@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Smart Surveillance Center</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1E88E5;
+    --blue-dark: #0D47A1;
+    --blue-mid: #1565C0;
+    --blue-light: #E3F2FD;
+    --blue-lighter: #F0F8FF;
+    --white: #FFFFFF;
+    --gray-soft: #F5F7FA;
+    --gray-100: #EEF2F7;
+    --gray-200: #DDE3ED;
+    --gray-400: #94A3B8;
+    --gray-600: #64748B;
+    --gray-800: #1E293B;
+    --green: #10B981;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --shadow-sm: 0 1px 3px rgba(14,30,62,0.08), 0 1px 2px rgba(14,30,62,0.06);
+    --shadow-md: 0 4px 16px rgba(14,30,62,0.10), 0 2px 6px rgba(14,30,62,0.07);
+    --shadow-lg: 0 10px 40px rgba(14,30,62,0.15), 0 4px 12px rgba(14,30,62,0.10);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-soft);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--blue-dark); letter-spacing: 0.3px; }
+  .logo-text span { font-size: 11px; color: var(--gray-400); font-weight: 400; }
+
+  nav { display: flex; align-items: center; gap: 2px; margin-left: 28px; }
+  nav a {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--blue-light); color: var(--blue-dark); }
+  nav a.active { background: var(--blue-light); color: var(--blue); }
+
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .datetime {
+    text-align: right;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+  }
+  .datetime .time { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--gray-800); }
+  .datetime .date { font-size: 11px; color: var(--gray-400); }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .icon-btn:hover { background: var(--blue-light); border-color: var(--blue); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: var(--gray-600); }
+  .icon-btn:hover svg { stroke: var(--blue); }
+  .notif-dot {
+    width: 8px; height: 8px; background: var(--red);
+    border-radius: 50%; position: absolute; top: 6px; right: 6px;
+    border: 2px solid white;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.7} }
+
+  .user-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--gray-200);
+    border-radius: 40px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .user-pill:hover { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: white; font-family: 'Space Grotesk', sans-serif;
+  }
+  .user-name { font-size: 12px; font-weight: 500; color: var(--gray-800); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, #1565C0 40%, var(--blue) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 36px 24px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 1440px; margin: 0 auto; position: relative; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .hero-title h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px; font-weight: 700;
+    color: white; line-height: 1.2;
+  }
+  .hero-title p { color: rgba(255,255,255,0.65); font-size: 13px; margin-top: 4px; }
+  .system-status {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    padding: 6px 14px;
+    backdrop-filter: blur(8px);
+  }
+  .status-dot { width: 8px; height: 8px; background: #4ADE80; border-radius: 50%; animation: pulse-dot 2s infinite; }
+  .system-status span { font-size: 12px; font-weight: 500; color: white; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .stat-card .label { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .stat-card .value { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: white; line-height: 1; }
+  .stat-card .sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+  .stat-card .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 10px; font-weight: 600;
+    margin-top: 6px;
+  }
+  .badge-green { background: rgba(74,222,128,0.2); color: #4ADE80; }
+  .badge-amber { background: rgba(251,191,36,0.2); color: #FBB724; }
+  .badge-red { background: rgba(248,113,113,0.2); color: #F87171; }
+
+  /* ── CONTROLS BAR ── */
+  .controls-bar {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 12px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .controls-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .search-box {
+    position: relative; flex: 0 0 260px;
+  }
+  .search-box input {
+    width: 100%; padding: 8px 12px 8px 36px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; background: var(--gray-soft);
+    color: var(--gray-800);
+    transition: all 0.2s;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px var(--blue-light); }
+  .search-box svg {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; stroke: var(--gray-400);
+  }
+  .filter-btn {
+    padding: 7px 14px; border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    background: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--gray-600);
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .filter-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+  .controls-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .view-btn {
+    width: 32px; height: 32px; border-radius: 6px;
+    border: 1px solid var(--gray-200); background: white;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .view-btn svg { width: 16px; height: 16px; stroke: var(--gray-400); }
+  .view-btn.active { background: var(--blue-light); border-color: var(--blue); }
+  .view-btn.active svg { stroke: var(--blue); }
+
+  /* ── MAIN LAYOUT ── */
+  .main-layout {
+    max-width: 1440px; margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    align-items: start;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--gray-800); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .count {
+    font-size: 11px; font-weight: 600; color: var(--blue);
+    background: var(--blue-light); padding: 2px 8px; border-radius: 20px;
+  }
+
+  /* ── CAMERA GRID ── */
+  .camera-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .cam-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    cursor: pointer;
+  }
+  .cam-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue);
+  }
+  .cam-card.selected { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light), var(--shadow-md); }
+  .cam-card.offline { opacity: 0.7; }
+  .cam-card.offline .live-badge { background: rgba(239,68,68,0.12); color: var(--red); }
+
+  .cam-video-wrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #0a0f1e;
+    overflow: hidden;
+  }
+  .cam-video-wrap iframe {
+    width: 100%; height: 100%;
+    border: none;
+    pointer-events: none;
+  }
+  .cam-overlay {
+    position: absolute; inset: 0;
+    background: transparent;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+  }
+  .cam-top-bar { display: flex; align-items: flex-start; justify-content: space-between; }
+  .live-badge {
+    display: flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(16,185,129,0.15);
+    backdrop-filter: blur(6px);
+    font-size: 10px; font-weight: 700;
+    color: #4ADE80; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .live-dot { width: 5px; height: 5px; background: currentColor; border-radius: 50%; animation: pulse-dot 1.5s infinite; }
+  .rec-badge {
+    display: flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(239,68,68,0.15);
+    backdrop-filter: blur(6px);
+    font-size: 10px; font-weight: 700;
+    color: #F87171; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .cam-bottom-bar {
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .cam-timestamp {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    padding: 3px 8px; border-radius: 6px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 10px; color: rgba(255,255,255,0.8);
+  }
+  .cam-actions { display: flex; gap: 6px; }
+  .cam-action-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cam-action-btn:hover { background: rgba(255,255,255,0.3); }
+  .cam-action-btn svg { width: 13px; height: 13px; stroke: white; }
+
+  .offline-screen {
+    position: absolute; inset: 0;
+    background: #0a0f1e;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  .offline-screen svg { width: 32px; height: 32px; stroke: rgba(255,255,255,0.2); }
+  .offline-screen p { font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 500; }
+
+  /* Camera video controls */
+  .cam-controls {
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--gray-soft);
+    border-top: 1px solid var(--gray-100);
+  }
+  .ctrl-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    border: 1px solid var(--gray-200); background: white;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  }
+  .ctrl-btn:hover { background: var(--blue-light); border-color: var(--blue); }
+  .ctrl-btn svg { width: 13px; height: 13px; stroke: var(--gray-600); }
+  .ctrl-btn:hover svg { stroke: var(--blue); }
+  .ctrl-btn.active { background: var(--blue); border-color: var(--blue); }
+  .ctrl-btn.active svg { stroke: white; }
+  .vol-slider { flex: 1; accent-color: var(--blue); cursor: pointer; }
+  .quality-select {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    background: white; padding: 4px 6px; color: var(--gray-600);
+    cursor: pointer;
+  }
+
+  .cam-info { padding: 12px 14px; }
+  .cam-name { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--gray-800); }
+  .cam-location { font-size: 11px; color: var(--gray-400); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+  .cam-location svg { width: 11px; height: 11px; stroke: currentColor; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 18px; }
+  .panel {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .panel-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--gray-800); }
+  .panel-body { padding: 14px 16px; }
+
+  /* Alerts */
+  .alert-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .alert-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .alert-dot-wrap { padding-top: 3px; }
+  .alert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .alert-dot.red { background: var(--red); box-shadow: 0 0 6px rgba(239,68,68,0.4); }
+  .alert-dot.amber { background: var(--amber); }
+  .alert-dot.green { background: var(--green); }
+  .alert-msg { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+  .alert-msg strong { color: var(--gray-800); font-weight: 500; }
+  .alert-time { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+
+  /* Online users */
+  .user-list { display: flex; flex-direction: column; gap: 8px; }
+  .user-item { display: flex; align-items: center; gap: 10px; }
+  .user-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; font-family: 'Space Grotesk'; flex-shrink: 0; }
+  .user-info { flex: 1; }
+  .user-info .name { font-size: 12px; font-weight: 500; color: var(--gray-800); }
+  .user-info .role { font-size: 10px; color: var(--gray-400); }
+  .user-status { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+
+  /* Cam status list */
+  .cam-status-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); }
+  .cam-status-item:last-child { border-bottom: none; }
+  .cam-status-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cam-status-icon svg { width: 16px; height: 16px; }
+  .cam-status-icon.online { background: rgba(16,185,129,0.1); }
+  .cam-status-icon.online svg { stroke: var(--green); }
+  .cam-status-icon.offline { background: rgba(239,68,68,0.1); }
+  .cam-status-icon.offline svg { stroke: var(--red); }
+  .cam-status-info { flex: 1; }
+  .cam-status-info .name { font-size: 12px; font-weight: 500; color: var(--gray-800); }
+  .cam-status-info .detail { font-size: 10px; color: var(--gray-400); }
+  .status-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .status-pill.online { background: rgba(16,185,129,0.1); color: var(--green); }
+  .status-pill.offline { background: rgba(239,68,68,0.1); color: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--blue-dark);
+    margin-top: 40px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1440px; margin: 0 auto;
+    padding: 40px 24px 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+  .footer-brand .brand-name { font-family: 'Space Grotesk'; font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .footer-brand p { font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+  .footer-col h4 { font-family: 'Space Grotesk'; font-size: 12px; font-weight: 600; color: white; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.5); font-size: 12px; text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom span { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+  /* Tooltip */
+  [data-tip] { position: relative; }
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    background: var(--gray-800); color: white; font-size: 10px; white-space: nowrap;
+    padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; z-index: 200;
+  }
+  [data-tip]:hover::after { opacity: 1; }
+
+  /* Skeleton */
+  .skeleton { background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  /* Fullscreen modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 500; display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #0a0f1e; border-radius: var(--radius-lg);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: min(90vw, 1000px);
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .modal-header h3 { font-family: 'Space Grotesk'; font-size: 15px; font-weight: 600; color: white; }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+  .modal-close svg { width: 16px; height: 16px; stroke: white; }
+  .modal-video { aspect-ratio: 16/9; }
+  .modal-video iframe { width: 100%; height: 100%; border: none; }
+
+  /* Notification panel */
+  .notif-panel {
+    position: fixed; top: 64px; right: 16px; width: 320px;
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    display: none; overflow: hidden;
+    animation: slide-down 0.2s ease;
+  }
+  @keyframes slide-down { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+  .notif-panel.open { display: block; }
+  .notif-panel-header { padding: 14px 16px; border-bottom: 1px solid var(--gray-100); display: flex; justify-content: space-between; align-items: center; }
+  .notif-panel-header h3 { font-family: 'Space Grotesk'; font-size: 13px; font-weight: 600; }
+  .clear-btn { font-size: 11px; color: var(--blue); cursor: pointer; font-weight: 500; }
+  .notif-panel-body { max-height: 340px; overflow-y: auto; }
+  .notif-item { padding: 12px 16px; border-bottom: 1px solid var(--gray-100); display: flex; gap: 10px; }
+  .notif-item:last-child { border-bottom: none; }
+  .notif-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .notif-icon svg { width: 16px; height: 16px; }
+  .notif-icon.red { background: rgba(239,68,68,0.1); }
+  .notif-icon.red svg { stroke: var(--red); }
+  .notif-icon.amber { background: rgba(245,158,11,0.1); }
+  .notif-icon.amber svg { stroke: var(--amber); }
+  .notif-icon.green { background: rgba(16,185,129,0.1); }
+  .notif-icon.green svg { stroke: var(--green); }
+  .notif-text .msg { font-size: 12px; color: var(--gray-700); line-height: 1.4; }
+  .notif-text .notif-time { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+
+  /* Ripple */
+  .ripple-btn { position: relative; overflow: hidden; }
+  .ripple { position: absolute; border-radius: 50%; transform: scale(0); animation: ripple-anim 0.5s linear; background: rgba(30,136,229,0.3); pointer-events: none; }
+  @keyframes ripple-anim { to{transform:scale(4);opacity:0} }
+
+  /* Scroll animation */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .header-inner { gap: 8px; }
+    .datetime { display: none; }
+    .camera-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <strong>TECHNO UNIVERSITY</strong>
+        <span>Surveillance Control Center</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#" class="active">Live Monitor</a>
+      <a href="#">Playback</a>
+      <a href="#">Incidents</a>
+      <a href="#">Analytics</a>
+      <a href="#">Settings</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="datetime">
+        <span class="time" id="clock">--:--:--</span>
+        <span class="date" id="datestamp">Loading...</span>
+      </div>
+
+      <div class="icon-btn ripple-btn" data-tip="Notifications" onclick="toggleNotif(this)">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </div>
+
+      <div class="icon-btn ripple-btn" data-tip="Settings">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+
+      <div class="user-pill">
+        <div class="avatar">AJ</div>
+        <span class="user-name">Admin</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <h3>Notifications</h3>
+    <span class="clear-btn" onclick="clearNotifs()">Clear all</span>
+  </div>
+  <div class="notif-panel-body" id="notifList">
+    <div class="notif-item">
+      <div class="notif-icon red"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="notif-text"><div class="msg">Motion detected at <strong>Main Entrance</strong></div><div class="notif-time">2 minutes ago</div></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+      <div class="notif-text"><div class="msg">Camera <strong>Parking Area B</strong> offline</div><div class="notif-time">11 minutes ago</div></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon green"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="notif-text"><div class="msg">System backup completed successfully</div><div class="notif-time">1 hour ago</div></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon red"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="notif-text"><div class="msg">Unauthorized access attempt at <strong>Server Room</strong></div><div class="notif-time">3 hours ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-title">
+        <h1>University Smart Surveillance Center</h1>
+        <p>Real-time campus monitoring — All systems operational</p>
+      </div>
+      <div class="system-status">
+        <div class="status-dot"></div>
+        <span>All Systems Online</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="label">Total Cameras</div>
+        <div class="value">48</div>
+        <div class="sub">Across all buildings</div>
+        <span class="badge badge-green">▲ 3 new</span>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="label">Active Streams</div>
+        <div class="value" id="activeCount">44</div>
+        <div class="sub">Live right now</div>
+        <span class="badge badge-green">● Online</span>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="label">Security Alerts</div>
+        <div class="value">3</div>
+        <div class="sub">Last 24 hours</div>
+        <span class="badge badge-amber">! Review</span>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="label">Connected Users</div>
+        <div class="value">7</div>
+        <div class="sub">Security personnel</div>
+        <span class="badge badge-green">● Active</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS BAR -->
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search cameras..." id="searchInput" oninput="filterCameras(this.value)">
+    </div>
+    <button class="filter-btn active ripple-btn" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn ripple-btn" onclick="setFilter('online', this)">Active</button>
+    <button class="filter-btn ripple-btn" onclick="setFilter('offline', this)">Offline</button>
+    <button class="filter-btn ripple-btn" onclick="setFilter('indoor', this)">Indoor</button>
+    <button class="filter-btn ripple-btn" onclick="setFilter('outdoor', this)">Outdoor</button>
+
+    <div class="controls-right">
+      <div class="view-btn active" data-tip="Grid view">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="view-btn" data-tip="List view">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-layout">
+  <!-- Camera Grid -->
+  <div>
+    <div class="section-title">
+      Live Camera Feeds
+      <span class="count" id="camCountLabel">10 cameras</span>
+    </div>
+    <div class="camera-grid" id="cameraGrid"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <!-- Alerts -->
+    <div class="panel fade-in">
+      <div class="panel-header">
+        <h3>Recent Alerts</h3>
+        <span class="badge badge-red" style="font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(239,68,68,0.1);color:var(--red);">3 new</span>
+      </div>
+      <div class="panel-body" style="padding:8px 16px;">
+        <div class="alert-item">
+          <div class="alert-dot-wrap"><div class="alert-dot red"></div></div>
+          <div>
+            <div class="alert-msg"><strong>Motion Alert</strong> — Main Entrance gate area</div>
+            <div class="alert-time">2 min ago</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot-wrap"><div class="alert-dot amber"></div></div>
+          <div>
+            <div class="alert-msg"><strong>Camera Offline</strong> — Parking Zone B</div>
+            <div class="alert-time">11 min ago</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot-wrap"><div class="alert-dot red"></div></div>
+          <div>
+            <div class="alert-msg"><strong>Access Denied</strong> — Server Room door</div>
+            <div class="alert-time">3 hr ago</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot-wrap"><div class="alert-dot green"></div></div>
+          <div>
+            <div class="alert-msg"><strong>Backup Complete</strong> — All footage saved</div>
+            <div class="alert-time">1 hr ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera Status -->
+    <div class="panel fade-in">
+      <div class="panel-header">
+        <h3>Camera Status</h3>
+      </div>
+      <div class="panel-body" style="padding:4px 16px;">
+        <div class="cam-status-item">
+          <div class="cam-status-icon online"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="cam-status-info"><div class="name">Main Entrance</div><div class="detail">1080p · 30fps</div></div>
+          <span class="status-pill online">Live</span>
+        </div>
+        <div class="cam-status-item">
+          <div class="cam-status-icon online"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="cam-status-info"><div class="name">Library Hall</div><div class="detail">1080p · 25fps</div></div>
+          <span class="status-pill online">Live</span>
+        </div>
+        <div class="cam-status-item">
+          <div class="cam-status-icon offline"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="cam-status-info"><div class="name">Parking Zone B</div><div class="detail">No signal</div></div>
+          <span class="status-pill offline">Offline</span>
+        </div>
+        <div class="cam-status-item">
+          <div class="cam-status-icon online"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="cam-status-info"><div class="name">Sports Complex</div><div class="detail">720p · 30fps</div></div>
+          <span class="status-pill online">Live</span>
+        </div>
+        <div class="cam-status-item">
+          <div class="cam-status-icon online"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="cam-status-info"><div class="name">Admin Building</div><div class="detail">1080p · 25fps</div></div>
+          <span class="status-pill online">Live</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Online Users -->
+    <div class="panel fade-in">
+      <div class="panel-header">
+        <h3>Security Personnel</h3>
+        <span style="font-size:11px;color:var(--gray-400);">7 online</span>
+      </div>
+      <div class="panel-body">
+        <div class="user-list">
+          <div class="user-item">
+            <div class="user-avatar" style="background:linear-gradient(135deg,#1565C0,#1E88E5)">AJ</div>
+            <div class="user-info"><div class="name">Aziz Jurayev</div><div class="role">Chief of Security</div></div>
+            <div class="user-status"></div>
+          </div>
+          <div class="user-item">
+            <div class="user-avatar" style="background:linear-gradient(135deg,#0F6E56,#1D9E75)">NK</div>
+            <div class="user-info"><div class="name">Nilufar Karimova</div><div class="role">Shift Supervisor</div></div>
+            <div class="user-status"></div>
+          </div>
+          <div class="user-item">
+            <div class="user-avatar" style="background:linear-gradient(135deg,#534AB7,#7F77DD)">BT</div>
+            <div class="user-info"><div class="name">Bobur Toshmatov</div><div class="role">Control Room</div></div>
+            <div class="user-status"></div>
+          </div>
+          <div class="user-item">
+            <div class="user-avatar" style="background:linear-gradient(135deg,#854F0B,#EF9F27)">SR</div>
+            <div class="user-info"><div class="name">Sarvar Rakhimov</div><div class="role">Gate Security</div></div>
+            <div class="user-status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FULLSCREEN MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Camera Feed</h3>
+      <div class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    </div>
+    <div class="modal-video"><iframe id="modalIframe" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">Techno University</div>
+        <p>Smart Surveillance Center provides 24/7 comprehensive security monitoring across all campus facilities. Ensuring the safety of students, faculty, and staff.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#">Live Monitor</a>
+        <a href="#">Video Playback</a>
+        <a href="#">Incident Reports</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Documentation</a>
+        <a href="#">System Status</a>
+        <a href="#">Contact IT</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">security@techno.uz</a>
+        <a href="#">+998 71 123 45 67</a>
+        <a href="#">Tashkent, Uzbekistan</a>
+        <a href="#">Emergency: 102</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Techno University. All rights reserved.</span>
+      <span>Surveillance System v3.4.1 · Last sync: just now</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cameras = [
+  { id:1, name:'Main Entrance', location:'North Gate, Building A', type:'outdoor', status:'online', videoId:'jNQXAC9IVRw' },
+  { id:2, name:'University Gate', location:'Main Boulevard', type:'outdoor', status:'online', videoId:'M7FIvfx5J10' },
+  { id:3, name:'Central Library', location:'Building C, Floor 1', type:'indoor', status:'online', videoId:'ZSt9tm3RoUU' },
+  { id:4, name:'Computer Laboratory', location:'Building D, Floor 3', type:'indoor', status:'online', videoId:'2TJxpyO3ei4' },
+  { id:5, name:'Conference Hall', location:'Admin Building, Floor 2', type:'indoor', status:'online', videoId:'C0DPdy98e4c' },
+  { id:6, name:'Parking Area', location:'Zone A & B, Outdoor', type:'outdoor', status:'offline', videoId:'' },
+  { id:7, name:'Student Dormitory', location:'Residence Hall, West Wing', type:'indoor', status:'online', videoId:'9bZkp7q19f0' },
+  { id:8, name:'Sports Complex', location:'South Campus, Field', type:'outdoor', status:'online', videoId:'hT_nvWreIhg' },
+  { id:9, name:'Administration', location:'Main Office Building', type:'indoor', status:'online', videoId:'RgKAFK5djSk' },
+  { id:10, name:'Campus Yard', location:'Central Green, Building Ring', type:'outdoor', status:'online', videoId:'60ItHLz5WEA' },
+];
+
+let activeFilter = 'all';
+let searchTerm = '';
+const muteState = {};
+const playState = {};
+
+function buildCameras(list) {
+  const grid = document.getElementById('cameraGrid');
+  grid.innerHTML = '';
+  list.forEach((cam, i) => {
+    const isOffline = cam.status === 'offline';
+    const card = document.createElement('div');
+    card.className = `cam-card fade-in ${isOffline ? 'offline' : ''}`;
+    card.dataset.id = cam.id;
+    card.style.animationDelay = `${i * 60}ms`;
+
+    const ts = new Date().toLocaleTimeString('en-GB');
+
+    card.innerHTML = `
+      <div class="cam-video-wrap">
+        ${isOffline
+          ? `<div class="offline-screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><line x1="1" y1="1" x2="23" y2="23" stroke-width="1.5"/></svg>
+              <p>Signal Lost</p>
+             </div>`
+          : `<iframe src="https://www.youtube.com/embed/${cam.videoId}?autoplay=1&mute=1&loop=1&playlist=${cam.videoId}&controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+        <div class="cam-overlay">
+          <div class="cam-top-bar">
+            <div class="${isOffline ? 'live-badge' : 'live-badge'}" style="${isOffline ? 'background:rgba(239,68,68,0.15);color:#F87171;' : ''}">
+              <div class="live-dot"></div>${isOffline ? 'OFFLINE' : 'LIVE'}
+            </div>
+            ${!isOffline ? `<div class="rec-badge"><div class="live-dot"></div>REC</div>` : ''}
+          </div>
+          <div class="cam-bottom-bar">
+            <div class="cam-timestamp" id="ts-${cam.id}">${ts}</div>
+            <div class="cam-actions">
+              ${!isOffline ? `
+              <div class="cam-action-btn" data-tip="Picture in Picture" onclick="pip(${cam.id})">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="11" width="9" height="6" rx="1"/></svg>
+              </div>` : ''}
+              <div class="cam-action-btn" data-tip="Fullscreen" onclick="openModal(${cam.id})">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-controls">
+        <div class="ctrl-btn ripple-btn ${isOffline ? '' : 'active'}" data-tip="Play/Pause" onclick="togglePlay(${cam.id}, this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="ctrl-btn ripple-btn" data-tip="Stop" onclick="stopStream(${cam.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </div>
+        <div class="ctrl-btn ripple-btn" data-tip="Mute/Unmute" onclick="toggleMute(${cam.id}, this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </div>
+        <input type="range" class="vol-slider" min="0" max="100" value="0" style="width:60px" title="Volume">
+        <div class="ctrl-btn ripple-btn" data-tip="Refresh" onclick="refreshCam(${cam.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <select class="quality-select" title="Quality">
+          <option>1080p</option><option>720p</option><option>480p</option>
+        </select>
+      </div>
+      <div class="cam-info">
+        <div class="cam-name">${cam.name}</div>
+        <div class="cam-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${cam.location} · <span style="text-transform:capitalize">${cam.type}</span>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.ctrl-btn, .cam-action-btn, select, input')) return;
+      document.querySelectorAll('.cam-card').forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+
+    grid.appendChild(card);
+  });
+
+  // Re-apply fade-in
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 40);
+    });
+  });
+
+  document.getElementById('camCountLabel').textContent = `${list.length} camera${list.length !== 1 ? 's' : ''}`;
+}
+
+function getFiltered() {
+  return cameras.filter(cam => {
+    const matchFilter = activeFilter === 'all' ||
+      (activeFilter === 'online' && cam.status === 'online') ||
+      (activeFilter === 'offline' && cam.status === 'offline') ||
+      (activeFilter === 'indoor' && cam.type === 'indoor') ||
+      (activeFilter === 'outdoor' && cam.type === 'outdoor');
+    const matchSearch = !searchTerm || cam.name.toLowerCase().includes(searchTerm) || cam.location.toLowerCase().includes(searchTerm);
+    return matchFilter && matchSearch;
+  });
+}
+
+function setFilter(filter, btn) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildCameras(getFiltered());
+}
+
+function filterCameras(val) {
+  searchTerm = val.toLowerCase();
+  buildCameras(getFiltered());
+}
+
+function openModal(camId) {
+  const cam = cameras.find(c => c.id === camId);
+  if (!cam || cam.status === 'offline') return;
+  document.getElementById('modalTitle').textContent = cam.name + ' — Live Feed';
+  document.getElementById('modalIframe').src = `https://www.youtube.com/embed/${cam.videoId}?autoplay=1&controls=1&rel=0`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay') || !e.target) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('modalIframe').src = '';
+  }
+}
+
+function togglePlay(id, btn) {
+  btn.classList.toggle('active');
+}
+
+function toggleMute(id, btn) {
+  btn.classList.toggle('active');
+}
+
+function stopStream(id) { }
+function refreshCam(id) {
+  const card = document.querySelector(`.cam-card[data-id="${id}"]`);
+  if (!card) return;
+  const iframe = card.querySelector('iframe');
+  if (iframe) { const src = iframe.src; iframe.src = ''; setTimeout(() => iframe.src = src, 300); }
+}
+function pip(id) { }
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB');
+  document.getElementById('datestamp').textContent = now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+  cameras.forEach(cam => {
+    const el = document.getElementById(`ts-${cam.id}`);
+    if (el) el.textContent = now.toLocaleTimeString('en-GB');
+  });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Notifications
+function toggleNotif(btn) {
+  const panel = document.getElementById('notifPanel');
+  panel.classList.toggle('open');
+}
+function clearNotifs() {
+  document.getElementById('notifList').innerHTML = '<div style="padding:20px 16px;text-align:center;color:var(--gray-400);font-size:12px;">No notifications</div>';
+}
+
+// Ripple
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.ripple-btn');
+  if (!btn) return;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  const size = Math.max(btn.offsetWidth, btn.offsetHeight);
+  const rect = btn.getBoundingClientRect();
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+});
+
+// Fade-in observer
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+
+// Close notif on outside click
+document.addEventListener('click', e => {
+  const panel = document.getElementById('notifPanel');
+  if (panel.classList.contains('open') && !e.target.closest('.notif-panel') && !e.target.closest('[onclick*="toggleNotif"]')) {
+    panel.classList.remove('open');
+  }
+});
+
+// Init
+buildCameras(cameras);
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
